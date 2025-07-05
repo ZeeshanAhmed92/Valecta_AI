@@ -1,0 +1,11 @@
+PyMuPDF
+Pillow
+pytesseract
+tqdm
+python-dotenv
+langchain
+python-docx
+openai
+streamlit
+langchain_community
+openpyxl
