@@ -15,7 +15,6 @@ from chains.improvement_chain import get_improvement_chain
 from chains.summary_report_chain import get_summary
 from langchain.chat_models import ChatOpenAI
 import asyncio
-from weasyprint import HTML
 from bs4 import BeautifulSoup
 from docx import Document
 from dotenv import load_dotenv
