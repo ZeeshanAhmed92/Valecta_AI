@@ -206,153 +206,91 @@ if st.sidebar.button("🧹 Delete All Uploaded Files"):
 
 
 # --- Company Info ---
-st.markdown("<h3 style='color: #42eff5;'>🏢 Company Information</h3>", unsafe_allow_html=True)
+st.markdown("<h3 style='color: #42eff5;'>🏢 Company Setup</h3>", unsafe_allow_html=True)
 
-st.markdown("""
-<style>
-/* Global label color override (e.g., Company Mode) */
-label, .css-1n76uvr {
-    color: #42eff5 !important;
-    font-weight: 600 !important;
-}
-
-/* Radio button label styling */
-div[data-testid="stRadio"] label {
-    color: #42eff5 !important;
-    font-weight: 500 !important;
-    font-size: 1.05rem !important;
-}
-
-/* Dropdown text */
-.css-16huue1, .css-1cpxqw2 {
-    color: #42eff5 !important;
-}
-
-/* Dropdown options */
-.css-1wa3eu0-placeholder {
-    color: #42eff5 !important;
-}
-
-/* Dropdown arrows */
-.css-1okebmr-indicatorSeparator {
-    background-color: #42eff5 !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-/* Style the radio label (e.g. 'Company Mode') */
-div[data-testid="stRadio"] > label {
-    color: #42eff5 !important;
-    font-size: 1.2rem !important;
-    font-weight: 600 !important;
-}
-
-/* Style the radio options (e.g. 'Select Existing', 'Create New') */
-div[data-testid="stRadio"] div[role="radiogroup"] label {
-    color: #42eff5 !important;
-    font-weight: 500 !important;
-    font-size: 1.05rem !important;
-}
-
-/* Optional: change the accent color of radio inputs */
-div[data-testid="stRadio"] input[type="radio"] {
-    accent-color: #42eff5 !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-/* Multiselect tag (chip) background and text color */
-.css-1r6slb0, .css-12jo7m5 {
-    background-color: #42eff5 !important;
-    color: black !important;
-    font-weight: 500;
-}
-
-/* Multiselect X (close/delete) icon inside chip */
-.css-12jo7m5 svg {
-    fill: black !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-/* Make 'Company Mode' label bigger and bold */
-div[data-testid="stRadio"] > label {
-    color: #42eff5 !important;
-    font-size: 1.3rem !important;
-    font-weight: 700 !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-
+# Existing company list
 company_names = list(st.session_state.companies.keys())
-company_mode = st.radio("Company Mode", ["Select Existing", "Create New"], horizontal=True)
 
-selected_companies = []
-if company_mode == "Create New":
-    new_company_name = st.text_input("Enter new company name:")
-    if new_company_name:
-        if new_company_name not in st.session_state.companies:
-            st.session_state.companies[new_company_name] = []
-            save_companies(st.session_state.companies)
-            st.rerun()
-        selected_companies = [new_company_name]
-else:
-    selected_companies = st.multiselect("Select one or more companies", company_names)
+# === Target company selection ===
+target_company = st.selectbox("🎯 Select Target Company (Primary Audited Entity):", company_names, key="target_company")
 
-if selected_companies:
-    st.markdown(f"**Selected Companies:** {', '.join(selected_companies)}")
-    all_contributors = set()
-    for company in selected_companies:
-        all_contributors.update(st.session_state.companies.get(company, []))
-    selected_contributors = st.multiselect(
-        "Contributors from all selected companies:",
-        options=list(all_contributors),
-        default=list(all_contributors),
-        key="contributors_global"
-    )
+# === Supporting companies selection ===
+supporting_companies = st.multiselect(
+    "🤝 Select Supporting Companies (Partners, Implementers, etc):",
+    [c for c in company_names if c != target_company],
+    key="supporting_companies"
+)
 
-    new_contributor = st.text_input("Add a new contributor:")
-    if st.button("➕ Add Contributor") and new_contributor:
-        for company in selected_companies:
-            if new_contributor not in st.session_state.companies[company]:
-                st.session_state.companies[company].append(new_contributor)
+all_selected_companies = [target_company] + supporting_companies
+
+# === Add new company ===
+new_company_name = st.text_input("➕ Add New Company:")
+if st.button("Add Company") and new_company_name:
+    if new_company_name not in st.session_state.companies:
+        st.session_state.companies[new_company_name] = []
         save_companies(st.session_state.companies)
+        st.success(f"✅ Company '{new_company_name}' added.")
+        st.rerun()
+    else:
+        st.warning("⚠️ Company already exists.")
+
+# === Select company for contributor addition ===
+company_for_contributor = st.selectbox("🏢 Select Company to Add Contributor To:", [target_company] + supporting_companies, key="company_contrib_add")
+
+new_contributor_name = st.text_input("➕ Contributor Name:")
+if st.button("Add Contributor"):
+    if new_contributor_name:
+        if company_for_contributor not in st.session_state.companies:
+            st.session_state.companies[company_for_contributor] = []
+
+        if new_contributor_name not in st.session_state.companies[company_for_contributor]:
+            st.session_state.companies[company_for_contributor].append(new_contributor_name)
+            save_companies(st.session_state.companies)
+            st.success(f"✅ Added contributor '{new_contributor_name}' to {company_for_contributor}")
+            st.rerun()
+        else:
+            st.info(f"ℹ️ Contributor '{new_contributor_name}' already in {company_for_contributor}")
+
+# === Show contributors per selected company ===
+def display_contributors(company):
+    contribs = st.session_state.companies.get(company, [])
+    st.markdown(f"**👥 {company} Contributors:** {', '.join(contribs) if contribs else 'None'}")
+
+display_contributors(target_company)
+for comp in supporting_companies:
+    display_contributors(comp)
+
+# === Contributor deletion ===
+st.markdown("<h4 style='color: #42eff5;'>🗑️ Manage Contributors</h4>", unsafe_allow_html=True)
+company_to_remove_contrib = st.selectbox("Select Company to Manage Contributors:", [target_company] + supporting_companies, key="company_remove_contrib")
+contributors_for_removal = st.session_state.companies.get(company_to_remove_contrib, [])
+if contributors_for_removal:
+    contrib_to_delete = st.selectbox("Select Contributor to Delete:", contributors_for_removal)
+    if st.button("🗑️ Delete Contributor"):
+        delete_contributor(st.session_state.companies, company_to_remove_contrib, contrib_to_delete)
+        save_companies(st.session_state.companies)
+        st.success(f"✅ Deleted '{contrib_to_delete}' from {company_to_remove_contrib}")
         st.rerun()
 
-st.markdown("<h3 style='color: #42eff5;'>Manage Companies & Contributors</h3>", unsafe_allow_html=True)
-
-company_to_delete = st.selectbox("Delete a company:", company_names, key="delete_company")
-if st.button("❌ Delete Company"):
+# === Company Deletion ===
+st.markdown("<h4 style='color: #42eff5;'>❌ Delete Company</h4>", unsafe_allow_html=True)
+company_to_delete = st.selectbox("Select company to delete:", company_names, key="company_to_delete")
+if st.button("Delete Company"):
     delete_company(st.session_state.companies, company_to_delete)
-    st.success(f"Deleted company: {company_to_delete}")
+    save_companies(st.session_state.companies)
+    st.success(f"✅ Deleted company '{company_to_delete}'")
     st.rerun()
 
-if selected_companies:
-    company_for_contrib = st.selectbox("Select company to delete contributor from:", selected_companies)
-    contributors = st.session_state.companies.get(company_for_contrib, [])
-    if contributors:
-        contributor_to_delete = st.selectbox("Delete a contributor:", contributors, key="delete_contrib")
-        if st.button("🗑️ Delete Contributor"):
-            delete_contributor(st.session_state.companies, company_for_contrib, contributor_to_delete)
-            st.success(f"Deleted contributor: {contributor_to_delete}")
-            st.rerun()
 
 # --- Analyze Button Logic ---
 policy_files = st.session_state.get("temp_policy_paths", [])
 evidence_files = st.session_state.get("temp_evidence_paths", [])
 
 can_analyze = (
-    policy_files and
-    evidence_files and
-    selected_companies and
-    selected_contributors
+    policy_files
+    and evidence_files
+    and target_company
+    and st.session_state.companies.get(target_company, [])
 )
 
 
@@ -394,16 +332,37 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
 
         doc = Document("./data/ISO 27001 - Valecta - Template - Report.docx")
         docx_text = "\n".join([para.text for para in doc.paragraphs if para.text.strip() != ""])
-        metadata = f"Companies: {', '.join(selected_companies)}\nContributors: {', '.join(selected_contributors)}"
-        metadata_json = [{"company": c, "contributors": st.session_state.companies[c]} for c in selected_companies]
+        # Get contributors for each selected company
+        metadata_json = [
+            {"company": c, "contributors": st.session_state.companies.get(c, [])}
+            for c in all_selected_companies
+        ]
+
+        # Create a readable metadata string (for optional saving in .html)
+        metadata = "Companies & Contributors:\n" + "\n".join(
+            [f"- {c}: {', '.join(st.session_state.companies.get(c, []))}" for c in all_selected_companies]
+        )
+
+
 
         status_box.markdown("📄 Step 4/4: Generating Final Report...")
+        target_company = all_selected_companies[0]  # First one selected is treated as main
+        supporting_companies = all_selected_companies[1:] or ["Vlectra"]
+
         summary_html = summary_chain.run(
             report=docx_text,
             assessment=merged_df.to_json(orient="records", indent=2),
-            companies=metadata_json,
+            target_company={
+                "company": target_company,
+                "contributors": st.session_state.companies.get(target_company, [])
+            },
+            supporting_companies=[
+                {"company": comp, "contributors": st.session_state.companies.get(comp, [])}
+                for comp in supporting_companies
+            ],
             date=datetime.today().strftime("%Y-%m-%d")
         )
+
 
         soup = BeautifulSoup(summary_html, 'html.parser')
         def image_to_base64_tag(image_path):

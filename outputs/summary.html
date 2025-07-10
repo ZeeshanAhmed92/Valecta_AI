@@ -1,10 +1,11 @@
-Companies: consultancy
-Contributors: zeeshan, hasan, sheryar<!DOCTYPE html>
+Companies & Contributors:
+- topcity: zeeshan, ali
+- alpha: jj, kk<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ISO 27001:2022 Gap Analyse - consultancy</title>
+  <title>ISO 27001:2022 Gap Analyse Report for topcity</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
     body {
@@ -116,40 +117,37 @@ Contributors: zeeshan, hasan, sheryar<!DOCTYPE html>
 <body>
 
 <main>
-  <h1>ISO 27001:2022 Gap Analyse</h1>
+  <h1>ISO 27001:2022 Gap Analyse Report for topcity</h1>
 
   <section class="section" id="scope-of-gap">
     <h2>1. Scope of the GAP</h2>
 
     <h3>1.1 Applicability</h3>
-    <p>This internal audit covers the Information Security Management System (ISMS) of <strong>consultancy</strong> as defined under the scope of its ISO/IEC 27001:2022 certification, in accordance with the internal audit planning for that standard.</p>
+    <p>This internal audit covers the Information Security Management System (ISMS) of <strong>topcity</strong> as defined under the scope of its ISO/IEC 27001:2022 certification, in accordance with the internal audit planning for that standard.</p>
 
     <h3>1.2 Participants in the Audit</h3>
-    <p>The internal audit was conducted on <strong>2025-07-10</strong>, focusing on the management system in place at <strong>consultancy</strong>.</p>
-    <p>Participants:</p>
+    <p>The internal audit was conducted on <strong>2025-07-11</strong>, focusing on the management system in place at <strong>topcity</strong>.</p>
+    <p><strong>Participants:</strong></p>
+    <p>On behalf of <strong>topcity</strong>:</p>
     <ul class="participants-list">
-      <li>On behalf of consultancy</li>
-      <ul class="participants-list">
-        <li>zeeshan</li>
-        <li>sheryar</li>
-        <li>hasan</li>
-      </ul>
-      <li>On behalf of Valecta</li>
-      <ul class="participants-list">
-        <li>Stephan Csorba</li>
-      </ul>
+      <li>zeeshan</li>
+      <li>ali</li>
+    </ul>
+    <p>On behalf of Valecta:</p>
+    <ul class="participants-list">
+      <li>Stephan Csorba</li>
     </ul>
 
     <h3>1.3 Audit Criteria</h3>
     <p>The audit was carried out in accordance with the ISO/IEC 27001:2022 standard by Valecta.</p>
 
     <h3>1.4 Audit Objectives</h3>
-    <p>The purpose of this GAP-analyse was to assess, on a sample basis, the functioning and effectiveness of the ISMS as implemented at <strong>consultancy</strong> in accordance with ISO/IEC 27001:2022 requirements.</p>
+    <p>The purpose of this GAP-analyse was to assess, on a sample basis, the functioning and effectiveness of the ISMS as implemented at <strong>topcity</strong> in accordance with ISO/IEC 27001:2022 requirements.</p>
 
     <h3>1.5 Scope of Entities Included in the Internal Audit</h3>
-    <p>This internal audit included the following legal entities:</p>
     <ul>
-      <li>consultancy</li>
+      <li>topcity</li>
+      <li>alpha</li>
     </ul>
   </section>
 
@@ -160,48 +158,60 @@ Contributors: zeeshan, hasan, sheryar<!DOCTYPE html>
     <p>Please note that the audit was conducted based on a sampling approach, meaning that findings and conclusions are based on a selected sample of processes and data, not on 100% evaluation. The goal is to provide reasonable assurance rather than absolute certainty. This methodology proved effective and enabled the organization to identify targeted improvement actions.</p>
 
     <h3>2.2 General Impressions of the Management System</h3>
-    <p>The ISMS at consultancy demonstrates a comprehensive framework covering organizational, people, physical, and technological controls aligned with ISO/IEC 27001:2022 requirements. Policies and procedures are well documented, addressing key areas such as access control, incident management, supplier relationships, and information classification. However, evidence of policy implementation is often lacking or incomplete, with many controls marked as compliant in policy but missing explicit implementation evidence. Some areas show partial compliance or require further formalization, particularly in physical controls, supporting utilities, and certain technological controls.</p>
+    <p>The ISMS at <strong>topcity</strong> demonstrates a solid foundation with many controls implemented and evidence provided for key organizational, people, physical, and technological controls. However, several gaps remain in documentation, evidence provision, and formalization of certain policies and procedures, particularly in supplier management, incident management, and technical controls.</p>
 
     <h3>2.2.1 Highlights</h3>
     <ul>
-      <li><span class="status-ok">Access control and identity management</span> policies are clearly defined with formal user registration and de-registration processes.</li>
-      <li><span class="status-ok">Incident management planning and response</span> are documented with detailed procedures and response plans.</li>
-      <li><span class="status-ok">Supplier relationship management</span> is formalized through contracts and risk assessments.</li>
-      <li><span class="status-ok">Employment terms and onboarding/offboarding</span> processes are well structured with checklists supporting role responsibilities and asset return.</li>
-      <li><span class="status-ok">Secure development lifecycle and application security</span> policies are established with code reviews and testing requirements.</li>
+      <li><span class="status-ok">Policies for information security</span> are well defined with clear roles and responsibilities.</li>
+      <li><span class="status-ok">Access control and identity management</span> processes are formalized with onboarding and offboarding checklists.</li>
+      <li><span class="status-ok">Physical security controls</span> such as key holder lists and secured rooms are documented.</li>
+      <li><span class="status-ok">Password and authentication policies</span> are comprehensive and enforced.</li>
+      <li><span class="status-ok">Equipment maintenance and secure disposal</span> policies are partially implemented.</li>
+      <li><span class="status-ok">Security awareness and training</span> are included in onboarding processes.</li>
+      <li><span class="status-ok">Segregation of duties and management responsibilities</span> are recognized and partially evidenced.</li>
     </ul>
 
     <h3>2.2.2 Findings</h3>
+    <p>While many controls are in place, the audit identified multiple areas lacking documented evidence or formal procedures. These include:</p>
     <ul>
-      <li>Many controls have documented policies but lack explicit evidence of implementation or operational controls.</li>
-      <li>Physical security monitoring and supporting utilities controls are insufficiently documented or missing.</li>
-      <li>Data masking and protection during audit testing are not addressed in current documentation.</li>
-      <li>Some areas such as capacity management and network service security require formalized processes and documentation.</li>
-      <li>Several controls are marked with partial compliance, indicating room for improvement in evidence and procedural clarity.</li>
+      <li>Information classification and labelling schemes lack documented evidence.</li>
+      <li>Supplier relationship management and contract security clauses are not evidenced.</li>
+      <li>Incident management, including monitoring, response, and learning from incidents, lacks documented procedures and evidence.</li>
+      <li>Business continuity and disaster recovery plans require more detailed documentation and evidence.</li>
+      <li>Technical controls such as network security, logging, monitoring, secure development, and change management are insufficiently documented or evidenced.</li>
+      <li>Privacy, data leakage prevention, and compliance enforcement need formal documentation and evidence.</li>
+      <li>Physical security monitoring (e.g., CCTV, access logs) and environmental threat protections are not documented.</li>
+      <li>Remote working policies and confidentiality agreements lack evidence.</li>
     </ul>
 
     <h3>2.2.3 Non-conformities identified:</h3>
     <ul>
-      <li><span class="status-gap">Information Security Policy document</span> lacks explicit evidence demonstrating baseline control measures, scope, enforcement, roles, responsibilities, and management commitment.</li>
-      <li><span class="status-gap">Acceptable use policies</span> are defined but missing implementation evidence.</li>
-      <li><span class="status-gap">Segregation of duties</span> controls and monitoring mechanisms are not evidenced.</li>
-      <li><span class="status-gap">Supporting utilities</span> controls for power, water, HVAC, and critical infrastructure are not documented.</li>
-      <li><span class="status-gap">Physical security monitoring</span> such as CCTV or intrusion detection systems are not implemented or documented.</li>
-      <li><span class="status-gap">Data masking and protection during audit testing</span> are absent from policies and procedures.</li>
-      <li><span class="status-gap">Capacity management</span> lacks explicit detailed processes.</li>
-      <li><span class="status-gap">Network service security</span> policies and procedures are limited or missing.</li>
-      <li><span class="status-gap">Equipment maintenance</span> procedures and schedules are not formally documented.</li>
+      <li><span class="status-gap">Lack of documented information classification and labelling procedures.</span></li>
+      <li><span class="status-gap">No evidence of supplier agreements including security requirements.</span></li>
+      <li><span class="status-gap">Absence of documented incident management and response procedures.</span></li>
+      <li><span class="status-gap">Missing documented business continuity incident management and recovery plans.</span></li>
+      <li><span class="status-gap">No documented disciplinary process for information security violations.</span></li>
+      <li><span class="status-gap">No documented physical security monitoring controls such as CCTV or access logs.</span></li>
+      <li><span class="status-gap">No documented remote working controls and approvals.</span></li>
+      <li><span class="status-gap">Lack of documented secure coding, application security, and change management processes.</span></li>
+      <li><span class="status-gap">No documented data masking or data leakage prevention controls.</span></li>
+      <li><span class="status-gap">No documented audit schedules or review meeting minutes for independent reviews.</span></li>
     </ul>
 
     <h3>2.2.4 Opportunities for improvement:</h3>
     <div class="highlight">
-      Enhance evidence collection and documentation to demonstrate effective implementation of policies, especially for controls currently lacking operational proof.<br/>
-      Develop and formalize documented procedures for supporting utilities, physical security monitoring, equipment maintenance, and capacity management.<br/>
-      Implement data masking and audit testing protection controls to strengthen technological safeguards.<br/>
-      Improve segregation of duties controls and monitoring mechanisms to reduce risk of misuse.<br/>
-      Establish comprehensive network service security policies including availability and SLA management.<br/>
-      Increase clarity and explicitness in role definitions and management responsibilities beyond task assignments.<br/>
-      Regularly review and update policies to close gaps and ensure continuous compliance with ISO/IEC 27001:2022.
+      <ul>
+        <li>Develop and document comprehensive information classification and labelling schemes with clear asset owner responsibilities.</li>
+        <li>Formalize supplier management processes including contracts, SLAs, and security clauses with documented evidence.</li>
+        <li>Establish and document incident management procedures covering detection, response, recovery, and lessons learned, supported by evidence of implementation.</li>
+        <li>Enhance business continuity and disaster recovery plans with detailed incident management, recovery priorities, and resource assignments.</li>
+        <li>Document and enforce disciplinary processes related to information security compliance.</li>
+        <li>Implement physical security monitoring controls such as CCTV surveillance and access logging, and document these controls.</li>
+        <li>Develop remote working policies including approval processes and security controls, and provide supporting evidence.</li>
+        <li>Document secure development lifecycle, application security requirements, change management, and testing procedures.</li>
+        <li>Implement data masking and data leakage prevention technologies and processes, with documented policies.</li>
+        <li>Maintain and document audit schedules, internal and external review meeting minutes, and continuous improvement activities.</li>
+      </ul>
     </div>
   </section>
 </main>
