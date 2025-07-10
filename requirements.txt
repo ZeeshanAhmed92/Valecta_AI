@@ -12,3 +12,4 @@ openpyxl
 nest-asyncio
 weasyprint
 beautifulsoup4
+xhtml2pdf
