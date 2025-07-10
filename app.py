@@ -6,7 +6,7 @@ from langchain.callbacks import get_openai_callback
 import nest_asyncio
 import sys
 from utils.company_utils import load_companies, save_companies, delete_company, delete_contributor
-from utils.file_utils import read_folder_and_join_markdown, get_controls
+from utils.file_utils import get_controls, read_files_by_path
 from utils.report_utils import load_json_report
 from utils.llm_utils import run_all_clauses
 from chains.audit_chain import analyze_module
@@ -118,56 +118,125 @@ if "evidence_files" not in st.session_state:
     st.session_state.evidence_files = []
 
 # --- Sidebar Upload ---
+# --- Temporary Upload Section (by buttons) ---
+temp_folder = "./temp_uploads"
+os.makedirs(temp_folder, exist_ok=True)
+
+st.sidebar.markdown("### 📁 Upload Documents for Analysis")
+
 # Upload policy files
-uploaded_policy = st.sidebar.file_uploader("📁 Upload Policy Files", type=["pdf", "docx"], accept_multiple_files=True, key="policy_uploader")
-if uploaded_policy:
-    for file in uploaded_policy:
-        path = os.path.join(policy_folder, file.name)
-        with open(path, "wb") as f:
-            f.write(file.getbuffer())
-        if file.name not in st.session_state.policy_files:
-            st.session_state.policy_files.append(file.name)
-    save_uploaded_files({
-        "policy_files": st.session_state.policy_files,
-        "evidence_files": st.session_state.evidence_files
-    })
-    st.sidebar.success(f"Uploaded {len(uploaded_policy)} policy files.")
+uploaded_policy_files = st.sidebar.file_uploader(
+    "📄 Upload Policy Files",
+    type=["pdf", "docx"],
+    accept_multiple_files=True,
+    key="upload_policy_files"
+)
 
 # Upload evidence files
-uploaded_evidence = st.sidebar.file_uploader("📁 Upload Evidence Files", type=["pdf", "docx"], accept_multiple_files=True, key="evidence_uploader")
-if uploaded_evidence:
-    for file in uploaded_evidence:
-        path = os.path.join(evidence_folder, file.name)
+uploaded_evidence_files = st.sidebar.file_uploader(
+    "📄 Upload Evidence Files",
+    type=["pdf", "docx"],
+    accept_multiple_files=True,
+    key="upload_evidence_files"
+)
+
+# Initialize session state lists if not already present
+if "temp_policy_paths" not in st.session_state:
+    st.session_state.temp_policy_paths = []
+
+if "temp_evidence_paths" not in st.session_state:
+    st.session_state.temp_evidence_paths = []
+
+# Track newly saved filenames to avoid re-saving after deletion
+if "policy_uploaded_names" not in st.session_state:
+    st.session_state.policy_uploaded_names = set()
+
+if "evidence_uploaded_names" not in st.session_state:
+    st.session_state.evidence_uploaded_names = set()
+
+# Save uploaded policy files
+# --- Save uploaded policy files (only if new & not deleted) ---
+if uploaded_policy_files:
+    for file in uploaded_policy_files:
+        filename = f"policy_{file.name}"
+        if filename in st.session_state.policy_uploaded_names:
+            continue  # Already saved
+
+        path = os.path.join(temp_folder, filename)
         with open(path, "wb") as f:
             f.write(file.getbuffer())
-        if file.name not in st.session_state.evidence_files:
-            st.session_state.evidence_files.append(file.name)
-    save_uploaded_files({
-        "policy_files": st.session_state.policy_files,
-        "evidence_files": st.session_state.evidence_files
-    })
-    st.sidebar.success(f"Uploaded {len(uploaded_evidence)} evidence files.")
 
-# --- Sidebar: Select from already uploaded files ---
-st.sidebar.markdown("### ✅ Select Uploaded Policy Files")
-if "selected_policy_files" not in st.session_state:
-    st.session_state.selected_policy_files = st.session_state.policy_files.copy()
+        st.session_state.temp_policy_paths.append(path)
+        st.session_state.policy_uploaded_names.add(filename)  # ✅ Mark as saved
 
-selected_policy = []
-for fname in st.session_state.policy_files:
-    if st.sidebar.checkbox(fname, value=fname in st.session_state.selected_policy_files, key=f"policy_{fname}"):
-        selected_policy.append(fname)
-st.session_state.selected_policy_files = selected_policy
+    st.sidebar.success(f"{len(uploaded_policy_files)} policy files uploaded.")
 
-st.sidebar.markdown("### ✅ Select Uploaded Evidence Files")
-if "selected_evidence_files" not in st.session_state:
-    st.session_state.selected_evidence_files = st.session_state.evidence_files.copy()
 
-selected_evidence = []
-for fname in st.session_state.evidence_files:
-    if st.sidebar.checkbox(fname, value=fname in st.session_state.selected_evidence_files, key=f"evidence_{fname}"):
-        selected_evidence.append(fname)
-st.session_state.selected_evidence_files = selected_evidence
+# --- Save uploaded evidence files (only if new & not deleted) ---
+if uploaded_evidence_files:
+    for file in uploaded_evidence_files:
+        filename = f"evidence_{file.name}"
+        if filename in st.session_state.evidence_uploaded_names:
+            continue  # Already saved
+
+        path = os.path.join(temp_folder, filename)
+        with open(path, "wb") as f:
+            f.write(file.getbuffer())
+
+        st.session_state.temp_evidence_paths.append(path)
+        st.session_state.evidence_uploaded_names.add(filename)  # ✅ Mark as saved
+
+    st.sidebar.success(f"{len(uploaded_evidence_files)} evidence files uploaded.")
+
+
+# --- Delete Uploaded Policy Files ---
+if st.session_state.temp_policy_paths:
+    st.sidebar.markdown("### 🗑️ Delete Uploaded Policy Files")
+    for path in st.session_state.temp_policy_paths.copy():
+        fname = os.path.basename(path)
+        if st.sidebar.button(f"❌ Delete {fname}", key=f"del_policy_{fname}"):
+            if os.path.exists(path):
+                try:
+                    os.remove(path)
+                    st.session_state.temp_policy_paths.remove(path)
+                    st.session_state.policy_uploaded_names.discard(fname)
+                    st.sidebar.success(f"Deleted {fname}")
+                except Exception as e:
+                    st.sidebar.error(f"Error deleting {fname}: {e}")
+            else:
+                st.sidebar.warning(f"{fname} already removed.")
+
+
+# --- Delete Uploaded Evidence Files ---
+if st.session_state.temp_evidence_paths:
+    st.sidebar.markdown("### 🗑️ Delete Uploaded Evidence Files")
+    for path in st.session_state.temp_evidence_paths.copy():
+        fname = os.path.basename(path)
+        if st.sidebar.button(f"❌ Delete {fname}", key=f"del_evidence_{fname}"):
+            if os.path.exists(path):
+                try:
+                    os.remove(path)
+                    st.session_state.temp_evidence_paths.remove(path)
+                    st.session_state.evidence_uploaded_names.discard(fname)
+                    st.sidebar.success(f"Deleted {fname}")
+                except Exception as e:
+                    st.sidebar.error(f"Error deleting {fname}: {e}")
+            else:
+                st.sidebar.warning(f"{fname} already removed.")
+
+
+# --- Optional: Delete All Uploaded Files ---
+if st.sidebar.button("🧹 Delete All Uploaded Files"):
+    for path in st.session_state.temp_policy_paths + st.session_state.temp_evidence_paths:
+        try:
+            os.remove(path)
+        except:
+            pass
+    st.session_state.temp_policy_paths.clear()
+    st.session_state.temp_evidence_paths.clear()
+    st.session_state.policy_uploaded_names.clear()
+    st.session_state.evidence_uploaded_names.clear()
+    st.sidebar.success("All uploaded files deleted.")
 
 
 
@@ -311,9 +380,12 @@ if selected_companies:
             st.rerun()
 
 # --- Analyze Button Logic ---
+policy_files = st.session_state.get("temp_policy_paths", [])
+evidence_files = st.session_state.get("temp_evidence_paths", [])
+
 can_analyze = (
-    st.session_state.selected_policy_files and
-    st.session_state.selected_evidence_files and
+    policy_files and
+    evidence_files and
     selected_companies and
     selected_contributors
 )
@@ -329,8 +401,9 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
     with st.spinner("📄 Extracting documents and analyzing..."):
         status_box.markdown("📄 Step 1/4: Extracting Policy and Evidence Text...")
 
-        policy_text = read_folder_and_join_markdown(policy_folder, st.session_state.selected_policy_files)
-        evidence_text = read_folder_and_join_markdown(evidence_folder, st.session_state.selected_evidence_files)
+        policy_text = read_files_by_path(policy_files)
+        evidence_text = read_files_by_path(evidence_files)
+
 
         if sys.platform == "win32":
             asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
