@@ -189,41 +189,6 @@ if uploaded_evidence_files:
     st.sidebar.success(f"{len(uploaded_evidence_files)} evidence files uploaded.")
 
 
-# --- Delete Uploaded Policy Files ---
-if st.session_state.temp_policy_paths:
-    st.sidebar.markdown("### 🗑️ Delete Uploaded Policy Files")
-    for path in st.session_state.temp_policy_paths.copy():
-        fname = os.path.basename(path)
-        if st.sidebar.button(f"❌ Delete {fname}", key=f"del_policy_{fname}"):
-            if os.path.exists(path):
-                try:
-                    os.remove(path)
-                    st.session_state.temp_policy_paths.remove(path)
-                    st.session_state.policy_uploaded_names.discard(fname)
-                    st.sidebar.success(f"Deleted {fname}")
-                except Exception as e:
-                    st.sidebar.error(f"Error deleting {fname}: {e}")
-            else:
-                st.sidebar.warning(f"{fname} already removed.")
-
-
-# --- Delete Uploaded Evidence Files ---
-if st.session_state.temp_evidence_paths:
-    st.sidebar.markdown("### 🗑️ Delete Uploaded Evidence Files")
-    for path in st.session_state.temp_evidence_paths.copy():
-        fname = os.path.basename(path)
-        if st.sidebar.button(f"❌ Delete {fname}", key=f"del_evidence_{fname}"):
-            if os.path.exists(path):
-                try:
-                    os.remove(path)
-                    st.session_state.temp_evidence_paths.remove(path)
-                    st.session_state.evidence_uploaded_names.discard(fname)
-                    st.sidebar.success(f"Deleted {fname}")
-                except Exception as e:
-                    st.sidebar.error(f"Error deleting {fname}: {e}")
-            else:
-                st.sidebar.warning(f"{fname} already removed.")
-
 
 # --- Optional: Delete All Uploaded Files ---
 if st.sidebar.button("🧹 Delete All Uploaded Files"):
