@@ -4,14 +4,18 @@ from langchain.chains import LLMChain
 template = """
 You are an ISO/IEC 27001:2022 implementation expert.
 You will be given a template for a sample report in RTF. Use that report to create a similar report by summarizing the ISO assessment in HTML format.
-Company name is:
-["Vlectra"]
+These are the company names and contributers, Use these to replace the placeholders:
+\"\"\"{companies}\"\"\"
 
 Here is the report template:
 \"\"\"{report}\"\"\"
 
 And here is the ISO assessment:
 \"\"\"{assessment}\"\"\"
+
+Following is the date for today. Replace this date in placeholder:
+\"\"\"{date}\"\"\"
+
 
 You are to generate an HTML report using the following exact style and structure. Maintain all class names, spacing, colors, font usage, and component layout as shown below. Use this HTML template as a reference for any further content or sections.
 
@@ -194,7 +198,8 @@ HTML TEMPLATE ENDS HERE
 2.2.4 Opportunities for improvement
 
 **Instructions**
-- Use the provided Company name to fill the placeholders in the template. 
+- Use the provided Company Names to fill the placeholders of the [company-name] and  [ - name-1 ..etc].
+- Use the provided company name as the target comapany of audit and Vlectra as second company.
 - Follow all class names and styling conventions exactly.
 - Place new section content within `<section class="section">`.
 - Use consistent typography hierarchy: `<h1>` for title, `<h2>` for main section, `<h3>` for sub-sections, etc.
@@ -205,7 +210,7 @@ HTML TEMPLATE ENDS HERE
 """
 
 prompt = PromptTemplate(
-    input_variables=["report", "assessment"],
+    input_variables=["report", "assessment","companies","date"],
     template=template
 )
 
