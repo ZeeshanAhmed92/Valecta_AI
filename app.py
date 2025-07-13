@@ -92,7 +92,6 @@ st.markdown(
     .stApp {{
         background-image: url("data:image/jpeg;base64,{img_base64}");
         background-size: cover;
-        background-position: center;
     }}
     .stApp::before {{
         content: "";
@@ -107,7 +106,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown("<h1 style='color: #42eff5;'>📄 Valecta AI - The Auditor</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='color: #000000;'>📄 Valecta AI - The Auditor</h1>", unsafe_allow_html=True)
 
 
 if "companies" not in st.session_state:
@@ -126,7 +125,7 @@ st.sidebar.markdown("### 📁 Upload Documents for Analysis")
 
 # Upload policy files
 uploaded_policy_files = st.sidebar.file_uploader(
-    "📄 Upload Policy Files",
+    "**📄 Upload Policy Files**",
     type=["pdf", "docx"],
     accept_multiple_files=True,
     key="upload_policy_files"
@@ -134,7 +133,7 @@ uploaded_policy_files = st.sidebar.file_uploader(
 
 # Upload evidence files
 uploaded_evidence_files = st.sidebar.file_uploader(
-    "📄 Upload Evidence Files",
+    "**📄 Upload Evidence Files**",
     type=["pdf", "docx"],
     accept_multiple_files=True,
     key="upload_evidence_files"
@@ -190,7 +189,7 @@ if uploaded_evidence_files:
 
 
 # --- Optional: Delete All Uploaded Files ---
-if st.sidebar.button("🧹 Delete All Uploaded Files"):
+if st.sidebar.button("**🧹 Delete All Uploaded Files**"):
     for path in st.session_state.temp_policy_paths + st.session_state.temp_evidence_paths:
         try:
             os.remove(path)
@@ -205,17 +204,19 @@ if st.sidebar.button("🧹 Delete All Uploaded Files"):
 
 
 # --- Company Info ---
-st.markdown("<h3 style='color: #42eff5;'>🏢 Company Setup</h3>", unsafe_allow_html=True)
+st.markdown("<h3 style='color: #000000;'>🏢 Company Setup</h3>", unsafe_allow_html=True)
 
 # Existing company list
 company_names = list(st.session_state.companies.keys())
 
 # === Target company selection ===
-target_company = st.selectbox("🎯 Select Target Company (Primary Audited Entity):", company_names, key="target_company")
+st.markdown('<span style="color:black; font-weight:bold;">🎯 Select Target Company (Primary Audited Entity):</span>', unsafe_allow_html=True)
+target_company = st.selectbox("", company_names, key="target_company")
 
 # === Supporting companies selection ===
+st.markdown('<span style="color:black; font-weight:bold;">🎯 Select Supporting Companies (Partners, Implementers, etc):</span>', unsafe_allow_html=True)
 supporting_companies = st.multiselect(
-    "🤝 Select Supporting Companies (Partners, Implementers, etc):",
+    "",
     [c for c in company_names if c != target_company],
     key="supporting_companies"
 )
@@ -223,8 +224,11 @@ supporting_companies = st.multiselect(
 all_selected_companies = [target_company] + supporting_companies
 
 # === Add new company ===
-new_company_name = st.text_input("➕ Add New Company:")
-if st.button("Add Company") and new_company_name:
+
+st.markdown('<span style="color:black; font-weight:bold;">➕ Add New Company:</span>', unsafe_allow_html=True)
+new_company_name = st.text_input("", key="new_company_input")
+
+if st.button("**Add Company**") and new_company_name:
     if new_company_name not in st.session_state.companies:
         st.session_state.companies[new_company_name] = []
         save_companies(st.session_state.companies)
@@ -234,10 +238,14 @@ if st.button("Add Company") and new_company_name:
         st.warning("⚠️ Company already exists.")
 
 # === Select company for contributor addition ===
-company_for_contributor = st.selectbox("🏢 Select Company to Add Contributor To:", [target_company] + supporting_companies, key="company_contrib_add")
+st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Add Contributor To:</span>', unsafe_allow_html=True)
+company_for_contributor = st.selectbox("", [target_company] + supporting_companies, key="company_contrib_add")
 
-new_contributor_name = st.text_input("➕ Contributor Name:")
-if st.button("Add Contributor"):
+
+st.markdown('<span style="color:black; font-weight:bold;">➕ Contributor Name:</span>', unsafe_allow_html=True)
+new_contributor_name = st.text_input("", key="contributor_name_input")
+
+if st.button("**Add Contributor**"):
     if new_contributor_name:
         if company_for_contributor not in st.session_state.companies:
             st.session_state.companies[company_for_contributor] = []
@@ -260,21 +268,34 @@ for comp in supporting_companies:
     display_contributors(comp)
 
 # === Contributor deletion ===
-st.markdown("<h4 style='color: #42eff5;'>🗑️ Manage Contributors</h4>", unsafe_allow_html=True)
-company_to_remove_contrib = st.selectbox("Select Company to Manage Contributors:", [target_company] + supporting_companies, key="company_remove_contrib")
+st.markdown("<h4 style='color: #000000;'>🗑️ Manage Contributors</h4>", unsafe_allow_html=True)
+
+st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Manage Contributors:</span>', unsafe_allow_html=True)
+company_to_remove_contrib = st.selectbox(
+    "",
+    [target_company] + supporting_companies,
+    key="company_remove_contrib"
+)
+
+
 contributors_for_removal = st.session_state.companies.get(company_to_remove_contrib, [])
 if contributors_for_removal:
-    contrib_to_delete = st.selectbox("Select Contributor to Delete:", contributors_for_removal)
-    if st.button("🗑️ Delete Contributor"):
+    st.markdown('<span style="color:black; font-weight:bold;">👤 Select Contributor to Delete:</span>', unsafe_allow_html=True)
+    contrib_to_delete = st.selectbox("", contributors_for_removal, key="contributor_to_delete")
+
+    if st.button("**🗑️ Delete Contributor**"):
         delete_contributor(st.session_state.companies, company_to_remove_contrib, contrib_to_delete)
         save_companies(st.session_state.companies)
         st.success(f"✅ Deleted '{contrib_to_delete}' from {company_to_remove_contrib}")
         st.rerun()
 
 # === Company Deletion ===
-st.markdown("<h4 style='color: #42eff5;'>❌ Delete Company</h4>", unsafe_allow_html=True)
-company_to_delete = st.selectbox("Select company to delete:", company_names, key="company_to_delete")
-if st.button("Delete Company"):
+st.markdown("<h4 style='color: #000000;'>❌ Delete Company</h4>", unsafe_allow_html=True)
+
+st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Delete:</span>', unsafe_allow_html=True)
+company_to_delete = st.selectbox("", company_names, key="company_to_delete")
+
+if st.button("**Delete Company**"):
     delete_company(st.session_state.companies, company_to_delete)
     save_companies(st.session_state.companies)
     st.success(f"✅ Deleted company '{company_to_delete}'")
@@ -298,10 +319,10 @@ if not can_analyze:
     st.warning("Please upload both policy and evidence files, and select company and contributors.")
 
 # --- Analyze Button ---
-if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
+if st.button("**🚀 Analyze**", type="primary", disabled=not can_analyze):
     status_box = st.empty()
-    with st.spinner("📄 Extracting documents and analyzing..."):
-        status_box.markdown("📄 Step 1/4: Extracting Policy and Evidence Text...")
+    with st.spinner("**📄 Extracting documents and analyzing...**"):
+        status_box.markdown("**📄 Step 1/4: Extracting Policy and Evidence Text...**")
 
         policy_text = read_files_by_path(policy_files)
         evidence_text = read_files_by_path(evidence_files)
@@ -311,7 +332,7 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
             asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
         try:
-            status_box.markdown("🧠 Step 2/4: Analyzing Policies...")
+            status_box.markdown("**🧠 Step 2/4: Analyzing Policies...**")
             final_results = asyncio.run(run_all_clauses(policy_text, llm, clauses))
         except RuntimeError:
             loop = asyncio.get_event_loop()
@@ -322,7 +343,7 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
             audit_df[["Control Id", "Clause", "Control Title", "Policy"]].to_dict(orient="records"), indent=2
         )
 
-        status_box.markdown("🔍 Step 3/4: Analyzing Evidence...")
+        status_box.markdown("**🔍 Step 3/4: Analyzing Evidence...**")
         evidence_result = evidence_chain.run(text=evidence_text, control_json=filtered_json)
         evidence_df = pd.DataFrame(load_json_report(evidence_result))
         merged_df = pd.merge(audit_df, evidence_df, on="Control Id", how="outer")
@@ -344,9 +365,9 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
 
 
 
-        status_box.markdown("📄 Step 4/4: Generating Final Report...")
+        status_box.markdown("**📄 Step 4/4: Generating Final Report...**")
         target_company = all_selected_companies[0]  # First one selected is treated as main
-        supporting_companies = all_selected_companies[1:] or ["Vlectra"]
+        supporting_companies = all_selected_companies[1:]
 
         summary_html = summary_chain.run(
             report=docx_text,
@@ -435,7 +456,7 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
         st.success("✅ Analysis Complete!")
 
 # --- Download Section ---
-st.markdown("<h3 style='color: #42eff5;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
+st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
 output_files = os.listdir(output_folder)
 
 if output_files:
