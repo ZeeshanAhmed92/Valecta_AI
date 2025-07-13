@@ -189,7 +189,6 @@ if uploaded_evidence_files:
     st.sidebar.success(f"{len(uploaded_evidence_files)} evidence files uploaded.")
 
 
-
 # --- Optional: Delete All Uploaded Files ---
 if st.sidebar.button("🧹 Delete All Uploaded Files"):
     for path in st.session_state.temp_policy_paths + st.session_state.temp_evidence_paths:

@@ -10,7 +10,6 @@ This is the target company being audited:
 These are the other participating/supporting companies:
 \"\"\"{supporting_companies}\"\"\"
 
-
 Here is the report template:
 \"\"\"{report}\"\"\"
 
@@ -20,8 +19,17 @@ And here is the ISO assessment:
 Following is the date for today. Replace this date in placeholder:
 \"\"\"{date}\"\"\"
 
-
 You are to generate an HTML report using the following exact style and structure. Maintain all class names, spacing, colors, font usage, and component layout as shown below. Use this HTML template as a reference for any further content or sections.
+
+IMPORTANT:
+- Do NOT use any <table> or tabular structure.
+- Always present structured data using bullet points (i.e. <ul><li>...</li></ul>).
+- Follow all style and class names strictly (e.g. .highlight, .section, .status-ok, etc.).
+- Wrap each new section in <section class="section">.
+- Use consistent heading levels: <h1> for title, <h2> for main section, <h3> for sub-section, etc.
+- Use bullet points even for control-by-control or itemized responses.
+- Use <div class="highlight"> for recommendations or improvement callouts.
+- No <table>, <thead>, <tbody>, or <td> usage is allowed under any circumstances.
 
 --------------------------
 HTML TEMPLATE STARTS HERE
@@ -110,24 +118,6 @@ HTML TEMPLATE STARTS HERE
       list-style-type: disc;
       margin-left: 1.5rem;
     }}
-    .table-container {{
-      overflow-x: auto;
-    }}
-    table {{
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-    }}
-    th, td {{
-      border: 1px solid #e5e7eb;
-      padding: 0.75rem 1rem;
-      text-align: left;
-    }}
-    th {{
-      background-color: #e0e7ff;
-      color: #3730a3;
-    }}
     @media (max-width: 600px) {{
       body {{
         padding: 1rem;
@@ -153,29 +143,12 @@ HTML TEMPLATE STARTS HERE
     <p>[Paragraph of content]</p>
 
     <ul>
-      <li>[Item 1]</li>
-      <li>[Item 2]</li>
+      <li>[Bullet Item 1]</li>
+      <li>[Bullet Item 2]</li>
     </ul>
 
     <div class="highlight">
-      [Highlighted callout text here]
-    </div>
-
-    <div class="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>[Column 1]</th>
-            <th>[Column 2]</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>[Data 1]</td>
-            <td>[Data 2]</td>
-          </tr>
-        </tbody>
-      </table>
+      [Highlighted improvement or recommendation]
     </div>
   </section>
 </main>
@@ -186,33 +159,29 @@ HTML TEMPLATE STARTS HERE
 HTML TEMPLATE ENDS HERE
 ------------------------
 
-*Make sure all of the following points are addressed*
+**Content Coverage Requirements**
 1. Scope of the GAP
-1.1 Applicability
-1.2 Participants in the Audit
-1.3 Audit Criteria
-1.4 Audit Objectives
-1.5 Scope of Entities Included in the Internal Audit
-2. Executive Summary
-2.1 Sampling Methodology
-2.2 General Impressions of the Management System
-2.2.1 Highlights
-2.2.2 Findings
-2.2.3 Non-conformities identified
-2.2.4 Opportunities for improvement
+   - 1.1 Applicability
+   - 1.2 Participants in the Audit
+   - 1.3 Audit Criteria
+   - 1.4 Audit Objectives
+   - 1.5 Scope of Entities Included in the Internal Audit
 
-**Instructions**
-- Use the provided Company Names to fill the placeholders of the [company-name] and  [ - name-1 ..etc].
-- Use the target company as the focus of the audit.
-- Use supporting companies like Valecta only where needed (e.g. implementation partners, legal entities etc).
-- Follow all class names and styling conventions exactly.
-- Place new section content within `<section class="section">`.
-- Use consistent typography hierarchy: `<h1>` for title, `<h2>` for main section, `<h3>` for sub-sections, etc.
-- Use `.highlight` for improvement opportunities or callouts.
-- Use `.status-gap` or `.status-ok` span or class for issue status tags.
-- Wrap tabular data inside `.table-container` and use proper `<thead>/<tbody>` tags.
-- Return the result as HTML. Do not include commentary or triple quotes.
+2. Executive Summary
+   - 2.1 Sampling Methodology
+   - 2.2 General Impressions of the Management System
+     - 2.2.1 Highlights
+     - 2.2.2 Findings
+     - 2.2.3 Non-conformities identified
+     - 2.2.4 Opportunities for improvement
+
+**Instructions Recap**
+- No tables. Use bullet points always.
+- Use `.highlight` div for recommendations or insights.
+- Target company is focus; supporting companies only when relevant.
+- Return final result as valid, readable, and styled HTML without comments.
 """
+
 
 prompt = PromptTemplate(
     input_variables=["report", "assessment", "target_company", "supporting_companies", "date"],
