@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import shutil
 import json
-from langchain.callbacks import get_openai_callback
+from langchain_community.callbacks import get_openai_callback
 import nest_asyncio
 import sys
 from utils.company_utils import load_companies, save_companies, delete_company, delete_contributor
@@ -14,7 +14,7 @@ from chains.audit_chain import analyze_module
 from chains.evidence_chain import analyze_evidence
 from chains.improvement_chain import get_improvement_chain
 from chains.summary_report_chain import get_summary
-from langchain.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 import asyncio
 from bs4 import BeautifulSoup
 from docx import Document
@@ -219,14 +219,15 @@ company_names = list(st.session_state.companies.keys())
 
 # === Target company selection ===
 st.markdown('<span style="color:black; font-weight:bold;">🎯 Select Target Company (Primary Audited Entity):</span>', unsafe_allow_html=True)
-target_company = st.selectbox("", company_names, key="target_company")
+target_company = st.selectbox("target_company", company_names, key="target_company",label_visibility="collapsed")
 
 # === Supporting companies selection ===
 st.markdown('<span style="color:black; font-weight:bold;">🎯 Select Supporting Companies (Partners, Implementers, etc):</span>', unsafe_allow_html=True)
 supporting_companies = st.multiselect(
-    "",
+    "supporting_companies",
     [c for c in company_names if c != target_company],
-    key="supporting_companies"
+    key="supporting_companies",
+    label_visibility="collapsed"
 )
 
 all_selected_companies = [target_company] + supporting_companies
@@ -234,7 +235,7 @@ all_selected_companies = [target_company] + supporting_companies
 # === Add new company ===
 
 st.markdown('<span style="color:black; font-weight:bold;">➕ Add New Company:</span>', unsafe_allow_html=True)
-new_company_name = st.text_input("", key="new_company_input")
+new_company_name = st.text_input("new_comapny_input", key="new_company_input",label_visibility="collapsed")
 
 if st.button("**Add Company**") and new_company_name:
     if new_company_name not in st.session_state.companies:
@@ -247,11 +248,11 @@ if st.button("**Add Company**") and new_company_name:
 
 # === Select company for contributor addition ===
 st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Add Contributor To:</span>', unsafe_allow_html=True)
-company_for_contributor = st.selectbox("", [target_company] + supporting_companies, key="company_contrib_add")
+company_for_contributor = st.selectbox("company_contrib_add", [target_company] + supporting_companies, key="company_contrib_add",label_visibility="collapsed")
 
 
 st.markdown('<span style="color:black; font-weight:bold;">➕ Contributor Name:</span>', unsafe_allow_html=True)
-new_contributor_name = st.text_input("", key="contributor_name_input")
+new_contributor_name = st.text_input("contributor_name_input", key="contributor_name_input",label_visibility="collapsed")
 
 if st.button("**Add Contributor**"):
     if new_contributor_name:
@@ -280,16 +281,17 @@ st.markdown("<h4 style='color: #000000;'>🗑️ Manage Contributors</h4>", unsa
 
 st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Manage Contributors:</span>', unsafe_allow_html=True)
 company_to_remove_contrib = st.selectbox(
-    "",
+    "company_remove_contrib",
     [target_company] + supporting_companies,
-    key="company_remove_contrib"
+    key="company_remove_contrib",
+    label_visibility="collapsed"
 )
 
 
 contributors_for_removal = st.session_state.companies.get(company_to_remove_contrib, [])
 if contributors_for_removal:
     st.markdown('<span style="color:black; font-weight:bold;">👤 Select Contributor to Delete:</span>', unsafe_allow_html=True)
-    contrib_to_delete = st.selectbox("", contributors_for_removal, key="contributor_to_delete")
+    contrib_to_delete = st.selectbox("contributor_to_delete", contributors_for_removal, key="contributor_to_delete",label_visibility="collapsed")
 
     if st.button("**🗑️ Delete Contributor**"):
         delete_contributor(st.session_state.companies, company_to_remove_contrib, contrib_to_delete)
@@ -301,7 +303,7 @@ if contributors_for_removal:
 st.markdown("<h4 style='color: #000000;'>❌ Delete Company</h4>", unsafe_allow_html=True)
 
 st.markdown('<span style="color:black; font-weight:bold;">🏢 Select Company to Delete:</span>', unsafe_allow_html=True)
-company_to_delete = st.selectbox("", company_names, key="company_to_delete")
+company_to_delete = st.selectbox("company_to_delete", company_names, key="company_to_delete",label_visibility="collapsed")
 
 if st.button("**Delete Company**"):
     delete_company(st.session_state.companies, company_to_delete)
@@ -333,7 +335,7 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
     st.session_state.analysis_done = False
     shutil.rmtree(output_folder, ignore_errors=True)
     os.makedirs(output_folder, exist_ok=True)
-            
+
     status_box = st.empty()
     with st.spinner("**📄 Extracting documents and analyzing...**"):
         status_box.markdown("**📄 Step 1/4: Extracting Policy and Evidence Text...**")
@@ -415,7 +417,7 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
         img_tag = soup.new_tag("img", src=f"file://{os.path.abspath('./data/Valecta_logo.jpg')}", style="width:150px;")
         soup.body.insert(0, img_tag)
         HTML(string=str(soup)).write_pdf("./outputs/summary.pdf")
-        
+
 
 
         with open(os.path.join(output_folder, "summary.html"), "w", encoding="utf-8") as f:

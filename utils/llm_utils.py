@@ -1,7 +1,7 @@
 from chains.audit_chain import analyze_module
-from langchain_community.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 import asyncio
-from langchain.callbacks import get_openai_callback
+from langchain_community.callbacks import get_openai_callback
 
 
 
