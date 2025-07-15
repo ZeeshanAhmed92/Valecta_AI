@@ -18,6 +18,7 @@ from langchain.chat_models import ChatOpenAI
 import asyncio
 from bs4 import BeautifulSoup
 from docx import Document
+from weasyprint import HTML
 from dotenv import load_dotenv
 from datetime import datetime
 import base64
@@ -451,14 +452,14 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
 
 
 
-        # Convert HTML to PDF and save
-        convert_html_to_pdf(html_content, "./outputs/summary.pdf")
+        # # Convert HTML to PDF and save
+        # convert_html_to_pdf(html_content, "./outputs/summary.pdf")
 
 
-        # soup = BeautifulSoup(summary_html, 'html.parser')
-        # img_tag = soup.new_tag("img", src=f"file://{os.path.abspath('./data/Vlectra_logo.jpg')}", style="width:150px;")
-        # soup.body.insert(0, img_tag)
-        # HTML(string=str(soup)).write_pdf("./outputs/summary.pdf")
+        soup = BeautifulSoup(summary_html, 'html.parser')
+        img_tag = soup.new_tag("img", src=f"file://{os.path.abspath('./data/Vlectra_logo.jpg')}", style="width:150px;")
+        soup.body.insert(0, img_tag)
+        HTML(string=str(soup)).write_pdf("./outputs/summary.pdf")
         
 
 
