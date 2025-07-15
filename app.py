@@ -1,6 +1,7 @@
 import os
 import streamlit as st
 import pandas as pd
+import shutil
 import json
 from langchain.callbacks import get_openai_callback
 import nest_asyncio
@@ -32,6 +33,8 @@ controls = pd.read_json("./data/ISO_27001_2022_Controls_List.json")
 llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0, streaming=False, api_key=OPENAI_API_KEY)
 clauses = get_controls(controls)
 
+if "analysis_done" not in st.session_state:
+    st.session_state.analysis_done = False
 
 audit_chain = analyze_module(llm)
 evidence_chain = analyze_evidence(llm)
@@ -168,6 +171,7 @@ if uploaded_policy_files:
         st.session_state.temp_policy_paths.append(path)
         st.session_state.policy_uploaded_names.add(filename)  # ✅ Mark as saved
 
+    st.session_state.analysis_done = False  # 🚨 Reset download visibility
     st.sidebar.success(f"{len(uploaded_policy_files)} policy files uploaded.")
 
 
@@ -185,6 +189,7 @@ if uploaded_evidence_files:
         st.session_state.temp_evidence_paths.append(path)
         st.session_state.evidence_uploaded_names.add(filename)  # ✅ Mark as saved
 
+    st.session_state.analysis_done = False  # 🚨 Reset download visibility
     st.sidebar.success(f"{len(uploaded_evidence_files)} evidence files uploaded.")
 
 
@@ -319,7 +324,11 @@ if not can_analyze:
     st.warning("Please upload both policy and evidence files, and select company and contributors.")
 
 # --- Analyze Button ---
-if st.button("**🚀 Analyze**", type="primary", disabled=not can_analyze):
+if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
+    st.session_state.analysis_done = False
+    shutil.rmtree(output_folder, ignore_errors=True)
+    os.makedirs(output_folder, exist_ok=True)
+            
     status_box = st.empty()
     with st.spinner("**📄 Extracting documents and analyzing...**"):
         status_box.markdown("**📄 Step 1/4: Extracting Policy and Evidence Text...**")
@@ -454,20 +463,20 @@ if st.button("**🚀 Analyze**", type="primary", disabled=not can_analyze):
             f.write(metadata + summary_html)
 
         st.success("✅ Analysis Complete!")
+        st.session_state.analysis_done = True  # enable download buttons
 
-# --- Download Section ---
-st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
-output_files = os.listdir(output_folder)
+    # --- Download Section ---
+    st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
 
-if output_files:
-    for file_name in output_files:
-        file_path = os.path.join(output_folder, file_name)
-        with open(file_path, "rb") as file:
+if st.session_state.analysis_done:
+    for fname in sorted(os.listdir(output_folder)):
+        fpath = os.path.join(output_folder, fname)
+        with open(fpath, "rb") as f:
             st.download_button(
-                label=f"📄 Download {file_name}",
-                data=file,
-                file_name=file_name,
+                label=f"📄 Download {fname}",
+                data=f,
+                file_name=fname,
                 mime="application/octet-stream"
             )
 else:
-    st.info("No output files found yet.")
+    st.info("Download will appear once analysis completes.")
