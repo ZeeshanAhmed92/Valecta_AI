@@ -1,2 +1,14 @@
+build-essential
+libffi-dev
+libpango1.0-0
+libcairo2
+libgdk-pixbuf2.0-0
+libpangocairo-1.0-0
+libpangoft2-1.0-0
+libjpeg-dev
+zlib1g-dev
+libxml2
+libxslt1.1
+libssl-dev
 tesseract-ocr
 weasyprint
