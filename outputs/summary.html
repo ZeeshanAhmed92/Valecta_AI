@@ -1,0 +1,221 @@
+Companies & Contributors:
+- topcity: zeeshan, ali
+- alpha: jj, kk<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISO 27001:2022 Gap Analyse - topcity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 2rem;
+      color: #1f2937;
+    }
+    h1, h2, h3, h4 {
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      border-bottom: 3px solid #3b82f6;
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 2rem;
+      border-bottom: 2px solid #93c5fd;
+      padding-bottom: 0.25rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+      margin-top: 1.5rem;
+      color: #2563eb;
+    }
+    p {
+      line-height: 1.6;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    ul {
+      margin-top: 0.25rem;
+      margin-bottom: 1rem;
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    .section {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .highlight {
+      background-color: #dbeafe;
+      border-left: 4px solid #3b82f6;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      color: #1e40af;
+    }
+    .status-ok {
+      color: #16a34a;
+      font-weight: 600;
+    }
+    .status-gap {
+      color: #dc2626;
+      font-weight: 600;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: #6b7280;
+      font-style: italic;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+    .participants-list {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <h1>ISO 27001:2022 Gap Analyse</h1>
+
+  <section class="section" id="scope-of-gap">
+    <h2>1. Scope of the GAP</h2>
+
+    <h3>1.1 Applicability</h3>
+    <p>This internal audit covers the Information Security Management System (ISMS) of <strong>topcity</strong> as defined under the scope of its ISO/IEC 27001:2022 certification, in accordance with the internal audit planning for that standard.</p>
+
+    <h3>1.2 Participants in the Audit</h3>
+    <p>The internal audit was conducted on <strong>2025-07-15</strong>, focusing on the management system in place at <strong>topcity</strong>.</p>
+    <p>Participants:</p>
+    <ul class="participants-list">
+      <li>On behalf of topcity:
+        <ul>
+          <li>zeeshan</li>
+          <li>ali</li>
+        </ul>
+      </li>
+      <li>On behalf of supporting company alpha:
+        <ul>
+          <li>jj</li>
+          <li>kk</li>
+        </ul>
+      </li>
+      <li>On behalf of Valecta:
+        <ul>
+          <li>Stephan Csorba</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>1.3 Audit Criteria</h3>
+    <p>The audit was carried out in accordance with the ISO/IEC 27001:2022 standard by Valecta.</p>
+
+    <h3>1.4 Audit Objectives</h3>
+    <p>The purpose of this GAP-analyse was to assess, on a sample basis, the functioning and effectiveness of the ISMS as implemented at <strong>topcity</strong> in accordance with ISO/IEC 27001:2022 requirements.</p>
+
+    <h3>1.5 Scope of Entities Included in the Internal Audit</h3>
+    <ul>
+      <li>topcity</li>
+      <li>alpha (supporting entity)</li>
+    </ul>
+  </section>
+
+  <section class="section" id="executive-summary">
+    <h2>2. Executive Summary</h2>
+
+    <h3>2.1 Sampling Methodology</h3>
+    <p>The audit was conducted based on a sampling approach, meaning that findings and conclusions are based on a selected sample of processes and data, not on 100% evaluation. The goal is to provide reasonable assurance rather than absolute certainty. This methodology proved effective and enabled the organization to identify targeted improvement actions.</p>
+
+    <h3>2.2 General Impressions of the Management System</h3>
+    <p>The ISMS at topcity demonstrates a strong commitment to information security with comprehensive policies and procedures aligned to ISO 27001:2022 requirements. Most organizational, people, physical, and technological controls are well documented and implemented. However, some areas require further development and evidence to fully close identified gaps.</p>
+
+    <h4>2.2.1 Highlights</h4>
+    <ul>
+      <li><span class="status-ok">Policies for information security</span> are comprehensive and cover scope, responsibilities, enforcement, and management commitment.</li>
+      <li><span class="status-ok">Access control and identity management</span> are well defined with documented password policies, two-factor authentication, and user lifecycle management.</li>
+      <li><span class="status-ok">Supplier relationships</span> are managed through contracts, SLAs, and NDAs ensuring security requirements are addressed.</li>
+      <li><span class="status-ok">Incident management</span> processes are established including reporting, response, and learning from incidents.</li>
+      <li><span class="status-ok">Physical security controls</span> such as card swipe access, locked server racks, and visitor escorting are in place.</li>
+      <li><span class="status-ok">Technological controls</span> including malware protection, vulnerability management, logging, network security, and secure development lifecycle are implemented.</li>
+      <li><span class="status-ok">Information classification, labelling, and disposal</span> policies are documented and enforced.</li>
+      <li><span class="status-ok">Regular internal and external audits</span> and management reviews are conducted to ensure ongoing compliance.</li>
+    </ul>
+
+    <h4>2.2.2 Findings</h4>
+    <ul>
+      <li>While policies are comprehensive, evidence of implementation is often missing or incomplete for many controls.</li>
+      <li>Some controls have partial compliance or require documented procedures to fully meet ISO 27001:2022 expectations.</li>
+      <li>Remote working policies lack detail on secure access methods, user responsibilities, and monitoring.</li>
+      <li>Business continuity and ICT readiness for information security during disruptions need more detailed controls and documented procedures.</li>
+      <li>Physical security monitoring lacks explicit CCTV or continuous monitoring systems.</li>
+      <li>Supporting utilities management (e.g., HVAC, fire suppression) is limited in scope and documentation.</li>
+      <li>Equipment maintenance policies are limited to network perimeter devices without comprehensive coverage.</li>
+      <li>Data masking and data leakage prevention controls are not formally documented or technically enforced.</li>
+      <li>Capacity management processes are not explicitly documented or evidenced.</li>
+      <li>Secure systems architecture principles and audit testing protection controls require formal documentation.</li>
+      <li>Contact with local government security authorities and special interest groups lacks documented evidence.</li>
+    </ul>
+
+    <h4>2.2.3 Non-conformities identified:</h4>
+    <ul>
+      <li><span class="status-gap">Information security during disruption (A.5.29)</span>: No explicit controls or procedures for maintaining information security during disruptions are described.</li>
+      <li><span class="status-gap">ICT readiness for business continuity (A.5.30)</span>: No detailed ICT readiness measures such as backup restoration drills or recovery time objectives documented.</li>
+      <li><span class="status-gap">Remote working (A.6.7)</span>: No detailed remote working policy covering secure remote access methods, user responsibilities, or monitoring.</li>
+      <li><span class="status-gap">Physical security monitoring (A.7.4)</span>: No explicit mention of CCTV or other physical monitoring systems to detect unauthorized access or incidents.</li>
+      <li><span class="status-gap">Supporting utilities (A.7.11)</span>: Limited coverage beyond UPS; lacks comprehensive utility management and monitoring.</li>
+      <li><span class="status-gap">Equipment maintenance (A.7.13)</span>: No detailed documented procedure or frequency for equipment maintenance; limited to perimeter devices.</li>
+      <li><span class="status-gap">Data masking (A.8.11)</span>: No formal documented data masking policy or procedures beyond test environments.</li>
+      <li><span class="status-gap">Data leakage prevention (A.8.12)</span>: No explicit data leakage prevention tools or technical controls described.</li>
+      <li><span class="status-gap">Capacity management (A.8.6)</span>: No explicit documented capacity management process or tools described.</li>
+      <li><span class="status-gap">Secure systems architecture (A.8.27)</span>: No formal secure architecture design principles or documented architecture standards.</li>
+      <li><span class="status-gap">Protection of information systems during audit testing (A.8.34)</span>: No explicit documented controls or procedures to protect systems during audit testing.</li>
+      <li><span class="status-gap">Contact with authorities and special interest groups (A.5.5, A.5.6)</span>: No documented evidence of communication or subscription to security news sources.</li>
+      <li><span class="status-gap">Access rights revocation and privileged access management (A.5.18)</span>: Evidence lacks explicit mention of revocation procedures and privileged access controls.</li>
+      <li><span class="status-gap">Equipment siting and protection (A.7.8)</span>: Lacks explicit policies on physical siting and environmental safeguards for equipment.</li>
+    </ul>
+
+    <h4>2.2.4 Opportunities for improvement:</h4>
+    <div class="highlight">
+      <ul>
+        <li>Develop and document specific information security controls and procedures for business continuity and ICT readiness during disruptions to ensure confidentiality, integrity, and availability.</li>
+        <li>Create a comprehensive remote working policy including secure access controls, user responsibilities, and monitoring requirements.</li>
+        <li>Implement physical security monitoring such as CCTV or access logging to enhance perimeter security.</li>
+        <li>Expand supporting utilities policies to cover HVAC, fire suppression, water, and power management comprehensively.</li>
+        <li>Establish a formal equipment maintenance policy covering all IT assets with schedules and responsibilities.</li>
+        <li>Develop and document formal data masking and data leakage prevention policies and implement technical controls accordingly.</li>
+        <li>Define and document capacity management procedures including monitoring, forecasting, and resource planning.</li>
+        <li>Formalize secure systems architecture and engineering principles aligned with ISO 27001 requirements.</li>
+        <li>Document procedures to protect information systems during audit testing to prevent disruption or data compromise.</li>
+        <li>Provide documented evidence of communication with local government security authorities and subscriptions to special interest groups or security news sources.</li>
+        <li>Include documented procedures for access rights assignment, revocation, and privileged access control to strengthen access management.</li>
+        <li>Develop equipment siting and protection policies addressing physical security and environmental safeguards.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

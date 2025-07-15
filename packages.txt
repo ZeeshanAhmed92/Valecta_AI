@@ -1,2 +1,2 @@
-tesseract
+tesseract-ocr
 weasyprint

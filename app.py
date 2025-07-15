@@ -55,10 +55,11 @@ os.makedirs("./outputs", exist_ok=True)
 from xhtml2pdf import pisa
 from io import BytesIO
 
-def convert_html_to_pdf(html_str, output_path):
-    with open(output_path, "wb") as pdf_file:
-        pisa_status = pisa.CreatePDF(html_str, dest=pdf_file)
-    return not pisa_status.err
+# def convert_html_to_pdf(html_str, output_path):
+#     with open(output_path, "wb") as pdf_file:
+#         pisa_status = pisa.CreatePDF(html_str, dest=pdf_file)
+#     return not pisa_status.err
+
 if "show_output_container" not in st.session_state:
     st.session_state.show_output_container = True
 
@@ -405,59 +406,13 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
 
         img_html = image_to_base64_tag("data/Valecta_logo.jpg")
 
-        html_content = f"""
-        <html>
-        <head>
-            <style>
-                @page {{
-                    size: A4;
-                    margin: 2cm;
-                }}
-                body {{
-                    font-family: Arial, sans-serif;
-                    font-size: 11pt;
-                    line-height: 1.3;
-                    margin: 0;
-                    padding: 0;
-                }}
-                h1, h2, h3, h4 {{
-                    font-weight: bold;
-                    margin: 10px 0 5px 0;
-                }}
-                p {{
-                    margin: 5px 0 5px 0;
-                }}
-                table {{
-                    border-collapse: collapse;
-                    width: 100%;
-                    margin: 10px 0;
-                }}
-                th, td {{
-                    border: 1px solid #ccc;
-                    padding: 5px;
-                    font-size: 10pt;
-                }}
-                img {{
-                    width: 150px;
-                    margin-bottom: 10px;
-                }}
-            </style>
-        </head>
-        <body>
-            {img_html}
-            {str(soup.body)}
-        </body>
-        </html>
-        """
-
-
 
         # # Convert HTML to PDF and save
         # convert_html_to_pdf(html_content, "./outputs/summary.pdf")
 
 
         soup = BeautifulSoup(summary_html, 'html.parser')
-        img_tag = soup.new_tag("img", src=f"file://{os.path.abspath('./data/Vlectra_logo.jpg')}", style="width:150px;")
+        img_tag = soup.new_tag("img", src=f"file://{os.path.abspath('./data/Valecta_logo.jpg')}", style="width:150px;")
         soup.body.insert(0, img_tag)
         HTML(string=str(soup)).write_pdf("./outputs/summary.pdf")
         
