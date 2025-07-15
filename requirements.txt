@@ -7,9 +7,10 @@ langchain
 python-docx
 openai
 streamlit
-langchain_community
+langchain-community
 openpyxl
 nest-asyncio
 beautifulsoup4
 xhtml2pdf
 weasyprint
+langchain-openai
