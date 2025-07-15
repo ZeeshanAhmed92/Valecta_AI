@@ -58,7 +58,8 @@ def convert_html_to_pdf(html_str, output_path):
     with open(output_path, "wb") as pdf_file:
         pisa_status = pisa.CreatePDF(html_str, dest=pdf_file)
     return not pisa_status.err
-
+if "show_output_container" not in st.session_state:
+    st.session_state.show_output_container = True
 
 # === Load Uploaded File Tracking ===
 UPLOAD_TRACK_FILE = "./data/uploaded_files.json"
@@ -326,6 +327,8 @@ if not can_analyze:
 # --- Analyze Button ---
 if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
     st.session_state.analysis_done = False
+    st.session_state.show_output_container = False  # ⛔ Hide output container immediately
+    st.session_state.analysis_done = False
     shutil.rmtree(output_folder, ignore_errors=True)
     os.makedirs(output_folder, exist_ok=True)
             
@@ -464,19 +467,27 @@ if st.button("🚀 Analyze", type="primary", disabled=not can_analyze):
 
         st.success("✅ Analysis Complete!")
         st.session_state.analysis_done = True  # enable download buttons
+        st.session_state.show_output_container = True  # ✅ Show output container again
+
 
     # --- Download Section ---
-    st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
+    # st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
 
-if st.session_state.analysis_done:
-    for fname in sorted(os.listdir(output_folder)):
-        fpath = os.path.join(output_folder, fname)
-        with open(fpath, "rb") as f:
-            st.download_button(
-                label=f"📄 Download {fname}",
-                data=f,
-                file_name=fname,
-                mime="application/octet-stream"
-            )
-else:
-    st.info("Download will appear once analysis completes.")
+# === OUTPUT FILES CONTAINER ===
+with st.container():
+    if st.session_state.show_output_container:
+        st.markdown("<h3 style='color: #000000;'>📁 Download Output Files</h3>", unsafe_allow_html=True)
+        output_files = sorted(os.listdir(output_folder))
+
+        if not output_files:
+            st.info("No output files available yet.")
+        else:
+            for fname in output_files:
+                fpath = os.path.join(output_folder, fname)
+                with open(fpath, "rb") as f:
+                    st.download_button(
+                        label=f"📄 Download {fname}",
+                        data=f,
+                        file_name=fname,
+                        mime="application/octet-stream"
+                    )

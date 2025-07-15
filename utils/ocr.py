@@ -51,23 +51,23 @@ def extract_text_from_image(image_path_or_bytes):
     data_uri = f"data:image/jpeg;base64,{b64}"
     image_description = ""
     # Step 3: LLM-based image description
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    # client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-    response = client.chat.completions.create(
-        model="gpt-4.1-mini",  # Make sure this is a vision-capable model
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": "What's in this image?"},
-                    {"type": "image_url", "image_url": {"url": data_uri}}
-                ]
-            }
-        ],
-        max_tokens=300
-    )
+    # response = client.chat.completions.create(
+    #     model="gpt-4.1-mini",  # Make sure this is a vision-capable model
+    #     messages=[
+    #         {
+    #             "role": "user",
+    #             "content": [
+    #                 {"type": "text", "text": "What's in this image?"},
+    #                 {"type": "image_url", "image_url": {"url": data_uri}}
+    #             ]
+    #         }
+    #     ],
+    #     max_tokens=300
+    # )
 
-    image_description = response.choices[0].message.content
+    # image_description = response.choices[0].message.content
 
     # Step 4: Combine and return
     return f"{ocr_text.strip()}\n\n**Image Description:**\n{image_description.strip()}"
