@@ -1,5 +1,6 @@
 from langchain_core.prompts import PromptTemplate
-from langchain.chains import LLMChain
+
+from .simple_chain import SimpleLLMChain
 
 template = """
 You are an ISO/IEC 27001:2022 implementation expert.
@@ -30,6 +31,7 @@ IMPORTANT:
 - Use bullet points even for control-by-control or itemized responses.
 - Use <div class="highlight"> for recommendations or improvement callouts.
 - No <table>, <thead>, <tbody>, or <td> usage is allowed under any circumstances.
+- The entire HTML content must be written in English regardless of the assessment language.
 
 --------------------------
 HTML TEMPLATE STARTS HERE
@@ -189,4 +191,4 @@ prompt = PromptTemplate(
 )
 
 def get_summary(llm):
-    return LLMChain(llm=llm, prompt=prompt)
+    return SimpleLLMChain(llm=llm, prompt=prompt)

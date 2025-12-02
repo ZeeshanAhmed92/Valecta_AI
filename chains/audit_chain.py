@@ -1,5 +1,6 @@
 from langchain_core.prompts import PromptTemplate
-from langchain.chains import LLMChain
+
+from .simple_chain import SimpleLLMChain
 
 def analyze_module(llm):
     template = """
@@ -38,6 +39,7 @@ Instructions:
 * Use the original control titles from the standard.
 * Ensure the "Reference" contains relevant contextual support from the document.
 * Make the "Recommended Action" field actionable and relevant to the gap.
+* All output must be in English regardless of the input language.
 
 
 
@@ -48,4 +50,4 @@ Instructions:
         template=template
     )
 
-    return LLMChain(llm=llm, prompt=prompt)
+    return SimpleLLMChain(llm=llm, prompt=prompt)

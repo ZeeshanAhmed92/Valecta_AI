@@ -1,5 +1,6 @@
 from langchain_core.prompts import PromptTemplate
-from langchain.chains import LLMChain
+
+from .simple_chain import SimpleLLMChain
 
 def analyze_evidence(llm):
     template = """
@@ -43,10 +44,11 @@ Instructions:
   - ❌ if no evidence is found.
 -**Evidence can only be taken from Evidence Text. Do not refer to text in control_json***
 - Just return the list of json no need for commentary, tags etc.
+- Always respond in English even if the evidence text is in another language.
 """
     prompt = PromptTemplate(
         input_variables=["text", "control_json"],
         template=template
     )
 
-    return LLMChain(llm=llm, prompt=prompt)
+    return SimpleLLMChain(llm=llm, prompt=prompt)

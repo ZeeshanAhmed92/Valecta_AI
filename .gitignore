@@ -1,5 +1,36 @@
+# Compiled Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Outputs and generated artifacts
+outputs/
+
+# Local notebooks checkpoints
+.ipynb_checkpoints/
+
+# S3 cache downloads (temp files)
+*.tmp
+*.temp
 document_analyzer
 .env
 iso_27001_docs
 *Zone.Identifier
 __pycache__
+
+# Translation cache
+.translations/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/

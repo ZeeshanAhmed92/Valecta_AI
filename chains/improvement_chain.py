@@ -1,5 +1,6 @@
 from langchain_core.prompts import PromptTemplate
-from langchain.chains import LLMChain
+
+from .simple_chain import SimpleLLMChain
 
 template = """
 You are an ISO/IEC 27001:2022 implementation expert.
@@ -19,4 +20,4 @@ Here is the report:
 prompt = PromptTemplate(input_variables=["report"], template=template)
 
 def get_improvement_chain(llm):
-    return LLMChain(llm=llm, prompt=prompt)
+    return SimpleLLMChain(llm=llm, prompt=prompt)
